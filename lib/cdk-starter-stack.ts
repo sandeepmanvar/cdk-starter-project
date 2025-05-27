@@ -34,7 +34,7 @@ export class CdkStarterStack extends cdk.Stack {
     });
 
     // Create an s3 bucket with L2 construct
-    new Bucket(this, "MyL2Bucket", {
+    const myL2Bucket = new Bucket(this, "MyL2Bucket", {
       lifecycleRules: [
         {
           expiration: cdk.Duration.days(2),
@@ -44,5 +44,9 @@ export class CdkStarterStack extends cdk.Stack {
 
     // Create an s3 bucket with L3 construct
     new L3Bucket(this, "MyL3Bucket", 3);
+
+    new cdk.CfnOutput(this, "L2BucketName", {
+      value: myL2Bucket.bucketName,
+    });
   }
 }
