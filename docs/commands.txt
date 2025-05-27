@@ -1,0 +1,12 @@
+CDK Commands:
+
+npx cdk init app --language typescript
+npx cdk bootstrap
+npx cdk synth
+npx cdk deploy
+npx cdk deploy --parameters key=<value>
+npm cdk deploy -- --parameters key=<value>
+npx cdk list
+npx cdk diff
+npx cdk doctor
+npx cdk destroy <stack-name>
