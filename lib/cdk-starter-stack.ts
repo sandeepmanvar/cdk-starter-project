@@ -33,11 +33,19 @@ export class CdkStarterStack extends cdk.Stack {
       },
     });
 
+    // Create a parameter for the duration
+    const duration = new cdk.CfnParameter(this, "duration", {
+      default: 3,
+      type: "Number",
+      minValue: 1,
+      maxValue: 6,
+    });
+
     // Create an s3 bucket with L2 construct
     const myL2Bucket = new Bucket(this, "MyL2Bucket", {
       lifecycleRules: [
         {
-          expiration: cdk.Duration.days(2),
+          expiration: cdk.Duration.days(duration.valueAsNumber),
         },
       ],
     });
